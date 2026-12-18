@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ProjectsSection from "@/components/ProjectsSection";
 import {
@@ -86,26 +86,86 @@ const experiences = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const sectionIds = navigation.map((item) => item.href.slice(1));
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (first, second) =>
+              second.intersectionRatio - first.intersectionRatio
+          );
+
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0, 0.15, 0.3, 0.5, 0.75],
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   return (
     <main>
       {/* NAVIGATION */}
       <header className="navbar">
         <div className="container nav-inner">
-          <a href="#home" className="logo">
+          <a
+            href="#home"
+            className="logo"
+            aria-label="Pratyush Tirth — home"
+            onClick={() => setMenuOpen(false)}
+          >
             PT<span>.</span>
           </a>
 
-          <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
-            {navigation.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.name}
-              </a>
-            ))}
+          <nav
+            id="primary-navigation"
+            className={`nav-links ${menuOpen ? "nav-open" : ""}`}
+            aria-label="Main navigation"
+          >
+            {navigation.map((item) => {
+              const sectionId = item.href.slice(1);
+              const isActive = activeSection === sectionId;
+
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className={isActive ? "active" : ""}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
           </nav>
 
           <a
@@ -121,6 +181,8 @@ export default function Home() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            type="button"
           >
             {menuOpen ? <X /> : <Menu />}
           </button>
