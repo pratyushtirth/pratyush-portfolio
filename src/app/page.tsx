@@ -8,6 +8,8 @@ import {
   ArrowDown,
   ArrowUpRight,
   Code2,
+  Github,
+  Linkedin,
   Menu,
   X,
   Terminal,
@@ -137,7 +139,8 @@ export default function Home() {
   }, [menuOpen]);
 
   return (
-    <main>
+    <main id="main-content">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       {/* NAVIGATION */}
       <header className="navbar">
         <div className="container nav-inner">
@@ -204,7 +207,7 @@ export default function Home() {
             transition={{ duration: 0.6 }}
           >
             <span className="availability-dot" />
-            SOFTWARE DEVELOPER
+            FULL-STACK DEVELOPMENT · AI ENGINEERING
           </motion.div>
 
           <motion.h1
@@ -212,12 +215,12 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            Building digital
+            I build full-stack
             <br />
-            experiences that
+            software and
             <br />
             <span className="hero-highlight">
-              make an impact.
+              intelligent products.
             </span>
           </motion.h1>
 
@@ -227,10 +230,10 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            Hey, I&apos;m <strong>Pratyush Tirth</strong> — a
-            software developer focused on building full-stack
-            applications, intelligent systems, and meaningful
-            digital products.
+            I&apos;m <strong>Pratyush Tirth</strong>, a software developer
+            focused on full-stack engineering and practical AI
+            integrations. I work across frontend, backend, APIs,
+            and data to turn ideas into useful products.
           </motion.p>
 
           <motion.div
@@ -257,7 +260,11 @@ export default function Home() {
               rel="noopener noreferrer"
               className="button-secondary"
             >
-              <Code2 size={17} /> GitHub
+              <Github size={17} /> GitHub
+            </a>
+
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="button-secondary" aria-label="Connect with Pratyush on LinkedIn">
+              <Linkedin size={17} /> LinkedIn
             </a>
           </motion.div>
 
@@ -269,7 +276,7 @@ export default function Home() {
           >
             <span>MCA GRADUATE · 2026</span>
             <span className="meta-divider" />
-            <span>FULL-STACK & AI</span>
+            <span>JAVA · NEXT.JS · AI</span>
           </motion.div>
         </div>
 
@@ -342,7 +349,7 @@ export default function Home() {
           </div>
         </motion.div>
 
-        <a href="#about" className="scroll-indicator">
+        <a href="#about" className="scroll-indicator" aria-label="Scroll to About section">
           <span>SCROLL TO EXPLORE</span>
           <ArrowDown size={15} />
         </a>
