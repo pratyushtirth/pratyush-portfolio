@@ -8,7 +8,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   Code2,
-  Github,
   Linkedin,
   Menu,
   X,
@@ -253,7 +252,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="button-secondary"
             >
-              <Github size={17} /> GitHub
+              <Code2 size={17} /> GitHub
             </a>
 
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="button-secondary" aria-label="Connect with Pratyush on LinkedIn">
