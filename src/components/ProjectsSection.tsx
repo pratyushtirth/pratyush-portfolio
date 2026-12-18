@@ -98,6 +98,7 @@ const projects = [
       "https://github.com/NEOSKILLZ/DubaiEstate-AI-360-Agentic-AI-Powered-Real-Estate-Investment",
     linkLabel: "View project repository",
     visual: "estate",
+    caseStudy: null,
   },
   {
     number: "04",
@@ -115,6 +116,7 @@ const projects = [
     github: "https://github.com/pratyushtirth",
     linkLabel: "Explore GitHub profile",
     visual: "ecommerce",
+    caseStudy: null,
   },
 ];
 
