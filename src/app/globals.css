@@ -3695,3 +3695,10 @@ button:focus-visible {
 .case-page-footer a { transition: color 180ms ease; }
 @media (max-width: 700px) { .case-two-column { grid-template-columns: 1fr; gap: 38px; } .case-decision-grid { grid-template-columns: 1fr; } .case-section { padding-block: 58px; } .case-hero { padding-bottom: 60px; } .case-hero h1 { letter-spacing: -3px; } }
 @media (max-width: 480px) { .case-container, .case-page-nav { width: calc(100% - 36px); } .case-page-nav { height: 68px; } .case-back-link { font-size: 10px; } .case-hero-actions { align-items: stretch; flex-direction: column; } .case-hero-actions a { width: 100%; } .case-architecture-item { padding: 17px; } .case-page-footer { flex-direction: column; font-size: 8px; } }
+
+
+/* ILLUSTRATIVE VISUALS FOR PROJECT CASE STUDIES */
+.case-hero-image { position: relative; width: 100%; height: clamp(220px, 38vw, 430px); margin-top: 54px; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background-color: var(--surface); background-position: center; background-size: cover; box-shadow: 0 28px 80px rgba(0,0,0,0.32); }
+.case-hero-image::after { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,0.04); border-radius: inherit; content: ""; pointer-events: none; }
+.case-hero-image span { position: absolute; right: 16px; bottom: 16px; padding: 8px 11px; border: 1px solid rgba(255,255,255,0.18); border-radius: 5px; background: rgba(8,10,9,0.76); color: #e7ece4; font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.2px; backdrop-filter: blur(10px); }
+@media (max-width: 600px) { .case-hero-image { margin-top: 36px; height: 230px; border-radius: 10px; } .case-hero-image span { right: 10px; bottom: 10px; font-size: 8px; } }
