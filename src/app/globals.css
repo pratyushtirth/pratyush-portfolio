@@ -3300,3 +3300,130 @@ button:focus-visible {
     transition: none;
   }
 }
+
+
+/* PROJECT SECTION CONTENT & LINK POLISH */
+.projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 34px;
+}
+
+.project-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.project-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.project-info > p {
+  min-height: 94px;
+}
+
+.project-tags {
+  margin-bottom: 24px;
+}
+
+.project-link {
+  width: fit-content;
+  margin-top: auto;
+  gap: 9px;
+}
+
+.estate-dashboard {
+  position: relative;
+  z-index: 1;
+  padding: 25px 28px;
+}
+
+.estate-dashboard h3 {
+  margin-top: 8px;
+  color: var(--foreground);
+  font-size: 25px;
+  letter-spacing: -0.8px;
+}
+
+.estate-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.estate-metrics > div {
+  padding: 13px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 7px;
+  background: rgba(255,255,255,0.025);
+}
+
+.estate-metrics span,
+.estate-metrics strong {
+  display: block;
+}
+
+.estate-metrics span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.7px;
+}
+
+.estate-metrics strong {
+  margin-top: 7px;
+  color: var(--foreground);
+  font-size: clamp(17px, 2vw, 23px);
+}
+
+.estate-bars {
+  display: flex;
+  height: 75px;
+  align-items: end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.estate-bars span {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(to top, #536d2a, var(--accent));
+  opacity: 0.8;
+}
+
+.estate-caption {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 760px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .project-info > p {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .estate-dashboard {
+    padding: 20px 16px;
+  }
+
+  .estate-metrics {
+    gap: 8px;
+  }
+
+  .estate-metrics > div {
+    padding: 10px;
+  }
+}
