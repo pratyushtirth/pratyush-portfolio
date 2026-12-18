@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  ChevronDown,
   Activity,
   Dumbbell,
   TrendingUp,
@@ -31,6 +32,21 @@ const projects = [
     github: "https://github.com/pratyushtirth/PeakFit",
     linkLabel: "View source code",
     visual: "peakfit",
+    caseStudy: {
+      overview: "PeakFit combines fitness tracking with AI-assisted workout generation in a full-stack application. The frontend and backend are separate applications, with persistent user data stored in MySQL.",
+      architecture: [
+        { label: "Web client", detail: "Next.js App Router interface" },
+        { label: "REST API", detail: "Spring Boot application layer" },
+        { label: "Persistence", detail: "MySQL database" },
+        { label: "AI integration", detail: "LLaMA 3.3 70B through OpenRouter" },
+      ],
+      engineering: [
+        "JWT cookie-based authentication connects the authenticated user experience with protected backend operations.",
+        "The Spring Boot API exposes 16 REST endpoints for application functionality.",
+        "AI-assisted workout generation is integrated alongside regular application features rather than replacing the core backend workflow.",
+      ],
+      focus: "Keeping UI, API, authentication, persistence, and AI integration as distinct responsibilities makes the application easier to reason about and extend."
+    },
   },
   {
     number: "02",
@@ -48,6 +64,21 @@ const projects = [
     github: "https://github.com/pratyushtirth/JARVIS-X",
     linkLabel: "View source code",
     visual: "jarvis",
+    caseStudy: {
+      overview: "JARVIS-X is a desktop-oriented AI assistant with a Next.js interface and an Express backend. It combines LLM responses with explicit tools so the assistant can interact with local system capabilities.",
+      architecture: [
+        { label: "Assistant UI", detail: "Next.js frontend · port 3000" },
+        { label: "Backend API", detail: "Express server · port 5000" },
+        { label: "LLM layer", detail: "OpenRouter integration" },
+        { label: "Tool layer", detail: "System tools and file tools" },
+      ],
+      engineering: [
+        "System and file operations are organized into dedicated tool modules rather than being mixed into UI components.",
+        "The assistant can use tools for tasks such as launching applications, managing files, and retrieving system information.",
+        "Conversation context supports more coherent follow-up interactions."
+      ],
+      focus: "Separating the conversational interface, backend orchestration, model integration, and executable tools creates clearer boundaries between language generation and real system actions."
+    },
   },
   {
     number: "03",
@@ -319,15 +350,62 @@ export default function ProjectsSection() {
                   ))}
                 </div>
 
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  {project.linkLabel}
-                  <ArrowUpRight size={16} />
-                </a>
+                <div className="project-card-actions">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                  >
+                    {project.linkLabel}
+                    <ArrowUpRight size={16} />
+                  </a>
+
+                  {project.caseStudy && (
+                    <details className="case-study">
+                      <summary>
+                        Explore case study
+                        <ChevronDown size={16} aria-hidden="true" />
+                      </summary>
+
+                      <div className="case-study-content">
+                        <div className="case-study-block">
+                          <span className="case-study-label">OVERVIEW</span>
+                          <p>{project.caseStudy.overview}</p>
+                        </div>
+
+                        <div className="case-study-block">
+                          <span className="case-study-label">SYSTEM ARCHITECTURE</span>
+                          <div className="architecture-flow">
+                            {project.caseStudy.architecture.map((layer, layerIndex) => (
+                              <div className="architecture-step" key={layer.label}>
+                                <span className="architecture-index">{String(layerIndex + 1).padStart(2, "0")}</span>
+                                <div>
+                                  <strong>{layer.label}</strong>
+                                  <span>{layer.detail}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="case-study-block">
+                          <span className="case-study-label">ENGINEERING NOTES</span>
+                          <ul>
+                            {project.caseStudy.engineering.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="case-study-focus">
+                          <span className="case-study-label">DESIGN FOCUS</span>
+                          <p>{project.caseStudy.focus}</p>
+                        </div>
+                      </div>
+                    </details>
+                  )}
+                </div>
               </div>
             </motion.article>
           ))}
