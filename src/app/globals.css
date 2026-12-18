@@ -3150,3 +3150,153 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* ABOUT, EDUCATION & SKILLS REFINEMENT */
+.about-copy h3 {
+  max-width: 620px;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.35;
+  letter-spacing: -1.1px;
+}
+
+.about-copy p {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-details {
+  align-content: start;
+  gap: 14px;
+}
+
+.education-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(163, 230, 53, 0.08), transparent 42%),
+    var(--surface);
+}
+
+.education-card-heading,
+.education-entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.education-card-heading {
+  margin-bottom: 23px;
+  color: var(--accent);
+}
+
+.education-card-heading svg {
+  width: 21px;
+  height: 21px;
+}
+
+.education-entry {
+  justify-content: flex-start;
+}
+
+.education-year {
+  min-width: 48px;
+  padding: 6px 8px;
+  border: 1px solid rgba(163, 230, 53, 0.2);
+  border-radius: 6px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: center;
+}
+
+.education-entry h4 {
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.education-entry p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.education-divider {
+  height: 1px;
+  margin: 19px 0;
+  background: var(--border);
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.skill-group {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+}
+
+.skill-group-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.skill-group-heading h3 {
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.skill-group-heading p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.skill-group-count {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.skill-group .skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-group .skill-chip {
+  padding: 8px 11px;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .skill-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .education-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-group {
+    transition: none;
+  }
+}
