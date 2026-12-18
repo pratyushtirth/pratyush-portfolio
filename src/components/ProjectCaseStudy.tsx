@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Code2 } from "lucide-react";
 
 type ArchitectureLayer = {
   name: string;
@@ -39,7 +39,7 @@ export default function ProjectCaseStudy(props: ProjectCaseStudyProps) {
           <p>{props.summary}</p>
           <div className="case-hero-actions">
             <a href={props.repository} target="_blank" rel="noopener noreferrer" className="button-primary">
-              <Github size={17} /> View source code <ArrowUpRight size={16} />
+              <Code2 size={17} /> View source code <ArrowUpRight size={16} />
             </a>
             <Link href="/#projects" className="button-secondary">Explore other projects</Link>
           </div>
