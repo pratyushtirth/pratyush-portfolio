@@ -13,6 +13,8 @@ export default function JarvisPage() {
       title="JARVIS-X"
       category="AI · DESKTOP ASSISTANT"
       summary="A desktop-oriented AI assistant that combines conversational interaction with tool-based system actions. The project uses a Next.js frontend, an Express backend, OpenRouter integration, and dedicated system and file tool modules."
+      visualImage="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85"
+      visualAlt="Close-up of a technology circuit board, used as an illustrative AI assistant project visual"
       repository="https://github.com/pratyushtirth/JARVIS-X"
       stack={["Next.js", "Node.js", "Express.js", "OpenRouter", "System Tools", "File Tools", "JavaScript"]}
       architecture={[
