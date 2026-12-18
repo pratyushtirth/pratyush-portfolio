@@ -19,42 +19,71 @@ const projects = [
     name: "PeakFit",
     category: "AI · FULL-STACK DEVELOPMENT",
     description:
-      "An AI-powered fitness application featuring personalized workout generation, an interactive fitness dashboard, and an anatomical body-map. Built with responsive interfaces and JWT-based authentication.",
-    technologies: ["Next.js", "MySQL", "OpenRouter API", "JWT"],
+      "An AI-powered fitness tracker with personalized workout generation, fitness progress tracking, and an interactive dashboard. Built with a Next.js frontend, Spring Boot backend, MySQL persistence, and JWT cookie-based authentication.",
+    technologies: [
+      "Next.js",
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "OpenRouter",
+      "JWT",
+    ],
     github: "https://github.com/pratyushtirth/PeakFit",
+    linkLabel: "View source code",
     visual: "peakfit",
   },
   {
     number: "02",
-    name: "E-Commerce Web Application",
-    category: "FULL-STACK · E-COMMERCE",
-    description:
-      "A full-stack e-commerce platform featuring product browsing, shopping cart, and checkout workflows. Includes backend APIs and dynamic content management through Sanity CMS.",
-    technologies: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "Stripe API",
-      "Sanity.io",
-    ],
-    github: "https://github.com/pratyushtirth",
-    visual: "ecommerce",
-  },
-  {
-    number: "03",
     name: "JARVIS-X",
-    category: "AI · DESKTOP AUTOMATION",
+    category: "AI · DESKTOP ASSISTANT",
     description:
-      "A Windows-focused AI desktop assistant with contextual conversation history. Developed system tools for application launching, file management, system information, and automation.",
+      "An AI desktop assistant with contextual conversation history and tool-based actions. Its system and file tools support tasks such as launching applications, managing files, and retrieving system information.",
     technologies: [
       "Next.js",
       "Node.js",
       "Express.js",
-      "Electron",
-      "OpenRouter API",
+      "OpenRouter",
+      "System Tools",
     ],
     github: "https://github.com/pratyushtirth/JARVIS-X",
+    linkLabel: "View source code",
     visual: "jarvis",
+  },
+  {
+    number: "03",
+    name: "DubaiEstate AI",
+    category: "AGENTIC AI · DATA ANALYTICS",
+    description:
+      "A real-estate analytics and GenAI project focused on Dubai transaction data. Work includes data-grounded retrieval, market-summary reporting, and an application architecture using FastAPI with a React and Vite frontend.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Pandas",
+      "React",
+      "Vite",
+      "Apache ECharts",
+    ],
+    github:
+      "https://github.com/NEOSKILLZ/DubaiEstate-AI-360-Agentic-AI-Powered-Real-Estate-Investment",
+    linkLabel: "View project repository",
+    visual: "estate",
+  },
+  {
+    number: "04",
+    name: "E-Commerce Web Application",
+    category: "FULL-STACK · E-COMMERCE",
+    description:
+      "A full-stack online store with product browsing, shopping-cart and checkout workflows. Integrates backend APIs, Stripe payment processing, and Sanity CMS for dynamic content management.",
+    technologies: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "Stripe",
+      "Sanity CMS",
+    ],
+    github: "https://github.com/pratyushtirth",
+    linkLabel: "Explore GitHub profile",
+    visual: "ecommerce",
   },
 ];
 
@@ -197,6 +226,39 @@ function JarvisPreview() {
   );
 }
 
+function EstatePreview() {
+  return (
+    <div className="project-visual estate-visual">
+      <div className="preview-topbar">
+        <span>DUBAI ESTATE / MARKET INTELLIGENCE</span>
+        <span className="preview-status">● DATA-DRIVEN</span>
+      </div>
+
+      <div className="estate-dashboard">
+        <span className="preview-eyebrow">DUBAI PROPERTY MARKET</span>
+        <h3>Market overview</h3>
+        <div className="estate-metrics">
+          <div>
+            <span>TRANSACTIONS</span>
+            <strong>134K+</strong>
+          </div>
+          <div>
+            <span>MARKET VALUE</span>
+            <strong>AED 410B+</strong>
+          </div>
+        </div>
+        <div className="estate-bars" aria-hidden="true">
+          {[38, 62, 48, 82, 57, 92, 70, 100, 76, 88].map((height, index) => (
+            <span key={index} style={{ height: `${height}%` }} />
+          ))}
+        </div>
+        <span className="estate-caption">TRANSACTION DATA · MARKET INSIGHTS</span>
+      </div>
+      <div className="preview-glow" />
+    </div>
+  );
+}
+
 function ProjectPreview({ visual }: { visual: string }) {
   switch (visual) {
     case "peakfit":
@@ -205,6 +267,8 @@ function ProjectPreview({ visual }: { visual: string }) {
       return <EcommercePreview />;
     case "jarvis":
       return <JarvisPreview />;
+    case "estate":
+      return <EstatePreview />;
     default:
       return null;
   }
@@ -222,8 +286,9 @@ export default function ProjectsSection() {
           </h2>
 
           <p className="projects-intro">
-            A selection of projects where I turn ideas into working software
-            through full-stack engineering, automation, and AI.
+            A closer look at the applications, AI systems, and data-driven
+            products I&apos;ve worked on. Explore the source code and technical
+            direction behind each project.
           </p>
         </div>
 
@@ -260,7 +325,7 @@ export default function ProjectsSection() {
                   rel="noopener noreferrer"
                   className="project-link"
                 >
-                  View project
+                  {project.linkLabel}
                   <ArrowUpRight size={16} />
                 </a>
               </div>
