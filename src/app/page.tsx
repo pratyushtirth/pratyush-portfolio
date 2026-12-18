@@ -22,13 +22,6 @@ import {
   Download,
   BriefcaseBusiness,
   CalendarDays,
-  Dumbbell,
-  Activity,
-  BookOpen,
-  Search,
-  Command,
-  Database,
-  TrendingUp,
 } from "lucide-react";
 
 // Professional links
