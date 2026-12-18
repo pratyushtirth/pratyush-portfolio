@@ -8,7 +8,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   Code2,
-  Linkedin,
   Menu,
   X,
   Terminal,
@@ -256,7 +255,7 @@ export default function Home() {
             </a>
 
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="button-secondary" aria-label="Connect with Pratyush on LinkedIn">
-              <Linkedin size={17} /> LinkedIn
+              <ExternalLink size={17} /> LinkedIn
             </a>
           </motion.div>
 
