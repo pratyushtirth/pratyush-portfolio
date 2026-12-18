@@ -3702,3 +3702,120 @@ button:focus-visible {
 .case-hero-image::after { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,0.04); border-radius: inherit; content: ""; pointer-events: none; }
 .case-hero-image span { position: absolute; right: 16px; bottom: 16px; padding: 8px 11px; border: 1px solid rgba(255,255,255,0.18); border-radius: 5px; background: rgba(8,10,9,0.76); color: #e7ece4; font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.2px; backdrop-filter: blur(10px); }
 @media (max-width: 600px) { .case-hero-image { margin-top: 36px; height: 230px; border-radius: 10px; } .case-hero-image span { right: 10px; bottom: 10px; font-size: 8px; } }
+
+
+/* PROJECT CARD VISUAL REFINEMENT */
+.projects-grid {
+  align-items: stretch;
+  column-gap: clamp(22px, 3vw, 38px);
+  row-gap: clamp(42px, 5vw, 58px);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-visual {
+  height: clamp(270px, 25vw, 320px);
+  flex: 0 0 auto;
+  border-color: rgba(255, 255, 255, 0.10);
+  background-clip: padding-box;
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.project-card:hover .project-visual {
+  transform: translateY(-5px);
+  border-color: rgba(163, 230, 53, 0.34);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.24);
+}
+
+.project-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.project-info > p {
+  min-height: 0;
+  flex: 0 0 auto;
+}
+
+.project-card-actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.jarvis-interface {
+  padding: 17px 0 20px;
+}
+
+.jarvis-orb {
+  width: 118px;
+  height: 118px;
+  flex: 0 0 auto;
+}
+
+.orb-core {
+  width: 62px;
+  height: 62px;
+}
+
+.jarvis-caption {
+  margin-top: 3px;
+}
+
+.jarvis-message {
+  width: min(76%, 390px);
+  margin-top: 12px;
+  padding: 9px 13px;
+}
+
+.jarvis-message p {
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .project-visual {
+    height: clamp(260px, 42vw, 320px);
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    row-gap: 42px;
+  }
+
+  .project-visual {
+    height: 270px;
+  }
+
+  .jarvis-interface {
+    padding-top: 14px;
+  }
+
+  .jarvis-orb {
+    width: 108px;
+    height: 108px;
+  }
+
+  .jarvis-message {
+    width: 84%;
+    margin-top: 10px;
+  }
+
+  .project-card:hover .project-visual {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-visual {
+    transition: none;
+  }
+}
