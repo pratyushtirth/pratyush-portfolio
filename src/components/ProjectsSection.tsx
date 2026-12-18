@@ -32,6 +32,7 @@ const projects = [
     github: "https://github.com/pratyushtirth/PeakFit",
     linkLabel: "View source code",
     visual: "peakfit",
+    detailHref: "/projects/peakfit",
     caseStudy: {
       overview: "PeakFit combines fitness tracking with AI-assisted workout generation in a full-stack application. The frontend and backend are separate applications, with persistent user data stored in MySQL.",
       architecture: [
@@ -64,6 +65,7 @@ const projects = [
     github: "https://github.com/pratyushtirth/JARVIS-X",
     linkLabel: "View source code",
     visual: "jarvis",
+    detailHref: "/projects/jarvis-x",
     caseStudy: {
       overview: "JARVIS-X is a desktop-oriented AI assistant with a Next.js interface and an Express backend. It combines LLM responses with explicit tools so the assistant can interact with local system capabilities.",
       architecture: [
@@ -362,6 +364,12 @@ export default function ProjectsSection() {
                     {project.linkLabel}
                     <ArrowUpRight size={16} />
                   </a>
+
+                  {project.detailHref && (
+                    <a href={project.detailHref} className="project-link project-detail-link">
+                      Full technical breakdown <ArrowUpRight size={16} />
+                    </a>
+                  )}
 
                   {project.caseStudy && (
                     <details className="case-study">
