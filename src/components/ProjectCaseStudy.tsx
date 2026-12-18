@@ -11,6 +11,8 @@ type ProjectCaseStudyProps = {
   title: string;
   category: string;
   summary: string;
+  visualImage: string;
+  visualAlt: string;
   repository: string;
   stack: string[];
   architecture: ArchitectureLayer[];
@@ -40,6 +42,14 @@ export default function ProjectCaseStudy(props: ProjectCaseStudyProps) {
               <Github size={17} /> View source code <ArrowUpRight size={16} />
             </a>
             <Link href="/#projects" className="button-secondary">Explore other projects</Link>
+          </div>
+          <div
+            className="case-hero-image"
+            role="img"
+            aria-label={props.visualAlt}
+            style={{ backgroundImage: `linear-gradient(90deg, rgba(8,10,9,0.12), rgba(8,10,9,0.02)), url(${props.visualImage})` }}
+          >
+            <span>ILLUSTRATIVE PROJECT VISUAL</span>
           </div>
         </div>
       </section>
