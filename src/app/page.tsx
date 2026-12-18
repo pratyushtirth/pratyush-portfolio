@@ -502,50 +502,49 @@ export default function Home() {
                   delay: index * 0.12,
                 }}
               >
-                <div className="experience-top">
+                <div className="experience-card-topline">
                   <div className="experience-icon">
-                    <BriefcaseBusiness size={22} />
+                    <BriefcaseBusiness size={21} aria-hidden="true" />
                   </div>
-
-                  <span className="experience-duration">
-                    {experience.type}
-                  </span>
+                  <span className="experience-duration">{experience.type}</span>
                 </div>
 
                 <div className="experience-heading">
-                  <div>
+                  <div className="experience-role-block">
+                    <span className="experience-kicker">PROFESSIONAL EXPERIENCE</span>
                     <h3>{experience.role}</h3>
                     <h4>{experience.company}</h4>
                   </div>
-
-                  <span className="experience-location">
-                    {experience.location}
-                  </span>
+                  <span className="experience-location">{experience.location}</span>
                 </div>
 
-                <div className="experience-date">
-                  <CalendarDays size={16} />
-                  {experience.duration}
+                <div className="experience-meta-row">
+                  <div className="experience-date">
+                    <CalendarDays size={15} aria-hidden="true" />
+                    <span>{experience.duration}</span>
+                  </div>
+                  <span className="experience-meta-divider" />
+                  <span className="experience-meta-label">INTERNSHIP</span>
                 </div>
 
-                <p className="experience-description">
-                  {experience.description}
-                </p>
+                <p className="experience-description">{experience.description}</p>
 
-                <ul className="experience-responsibilities">
-                  {experience.responsibilities.map(
-                    (responsibility) => (
-                      <li key={responsibility}>
-                        {responsibility}
-                      </li>
-                    )
-                  )}
-                </ul>
+                <div className="experience-contributions">
+                  <span className="small-label">KEY CONTRIBUTIONS</span>
+                  <ul className="experience-responsibilities">
+                    {experience.responsibilities.map((responsibility) => (
+                      <li key={responsibility}>{responsibility}</li>
+                    ))}
+                  </ul>
+                </div>
 
-                <div className="experience-technologies">
-                  {experience.technologies.map((technology) => (
-                    <span key={technology}>{technology}</span>
-                  ))}
+                <div className="experience-tech-block">
+                  <span className="small-label">TOOLS & CONCEPTS</span>
+                  <div className="experience-technologies">
+                    {experience.technologies.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
                 </div>
               </motion.article>
             ))}
