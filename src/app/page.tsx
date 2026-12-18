@@ -45,23 +45,28 @@ const navigation = [
   { name: "Contact", href: "#contact" },
 ];
 
-// Technical skills
-const skills = [
-  "Java",
-  "Spring Boot",
-  "JavaScript",
-  "TypeScript",
-  "React.js",
-  "Next.js",
-  "Node.js",
-  "Express.js",
-  "MySQL",
-  "REST APIs",
-  "JWT",
-  "OpenRouter AI",
-  "Python",
-  "GenAI",
-  "Pandas",
+// Technical skills, grouped by the areas they support
+const skillGroups = [
+  {
+    title: "Languages",
+    description: "Core programming languages",
+    skills: ["Java", "JavaScript", "TypeScript", "Python"],
+  },
+  {
+    title: "Frontend",
+    description: "Interfaces and web experiences",
+    skills: ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS"],
+  },
+  {
+    title: "Backend & Data",
+    description: "Application logic and persistence",
+    skills: ["Spring Boot", "Node.js", "Express.js", "MySQL", "REST APIs", "JWT"],
+  },
+  {
+    title: "AI & Data Tools",
+    description: "AI integration and data workflows",
+    skills: ["GenAI", "OpenRouter", "Pandas"],
+  },
 ];
 
 // Professional experience
@@ -382,45 +387,50 @@ export default function Home() {
             </div>
 
             <div className="about-details">
-              <div className="detail-item">
-                <span className="detail-number">01</span>
-                <div>
+              <article className="education-card">
+                <div className="education-card-heading">
                   <span className="small-label">EDUCATION</span>
-                  <h4>Master of Computer Applications</h4>
-                  <p>KIIT University · 2026</p>
-                  <p>
-                    Bachelor of Computer Applications · BIT Mesra
-                  </p>
+                  <GraduationCap aria-hidden="true" />
                 </div>
-                <GraduationCap />
-              </div>
 
-              <div className="detail-item">
-                <span className="detail-number">02</span>
+                <div className="education-entry">
+                  <span className="education-year">2026</span>
+                  <div>
+                    <h4>Master of Computer Applications</h4>
+                    <p>KIIT University</p>
+                  </div>
+                </div>
+
+                <div className="education-divider" />
+
+                <div className="education-entry">
+                  <span className="education-year">BCA</span>
+                  <div>
+                    <h4>Bachelor of Computer Applications</h4>
+                    <p>BIT Mesra</p>
+                  </div>
+                </div>
+              </article>
+
+              <article className="detail-item">
+                <span className="detail-number">01</span>
                 <div>
                   <span className="small-label">WHAT I BUILD</span>
                   <h4>Full-stack Applications</h4>
-                  <p>
-                    Modern web applications and backend systems
-                  </p>
+                  <p>Modern web applications and backend systems</p>
                 </div>
-                <Layers3 />
-              </div>
+                <Layers3 aria-hidden="true" />
+              </article>
 
-              <div className="detail-item">
-                <span className="detail-number">03</span>
+              <article className="detail-item">
+                <span className="detail-number">02</span>
                 <div>
-                  <span className="small-label">
-                    WHAT I&apos;M EXPLORING
-                  </span>
+                  <span className="small-label">WHAT I&apos;M EXPLORING</span>
                   <h4>AI-powered Products</h4>
-                  <p>
-                    Integrating AI into practical software
-                    solutions
-                  </p>
+                  <p>Integrating AI into practical software solutions</p>
                 </div>
-                <BrainCircuit />
-              </div>
+                <BrainCircuit aria-hidden="true" />
+              </article>
             </div>
           </div>
 
@@ -428,23 +438,37 @@ export default function Home() {
           <div className="toolkit">
             <div className="toolkit-heading">
               <span className="small-label">MY TOOLKIT</span>
-              <span className="small-label">
-                TECHNOLOGIES I WORK WITH
-              </span>
+              <span className="small-label">TECHNICAL SKILLS & TECHNOLOGIES</span>
             </div>
 
-            <div className="skills-list">
-              {skills.map((skill, index) => (
-                <motion.span
-                  className="skill-chip"
-                  key={skill}
-                  initial={{ opacity: 0, y: 15 }}
+            <div className="skill-groups">
+              {skillGroups.map((group, groupIndex) => (
+                <motion.article
+                  className="skill-group"
+                  key={group.title}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.04 }}
+                  transition={{ duration: 0.45, delay: groupIndex * 0.08 }}
                 >
-                  {skill}
-                </motion.span>
+                  <div className="skill-group-heading">
+                    <div>
+                      <h3>{group.title}</h3>
+                      <p>{group.description}</p>
+                    </div>
+                    <span className="skill-group-count">
+                      {String(group.skills.length).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="skills-list">
+                    {group.skills.map((skill) => (
+                      <span className="skill-chip" key={skill}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.article>
               ))}
             </div>
           </div>
