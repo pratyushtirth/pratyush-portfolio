@@ -13,6 +13,8 @@ export default function PeakFitPage() {
       title="PeakFit"
       category="AI · FULL-STACK DEVELOPMENT"
       summary="An AI-powered fitness tracker that brings workout generation, progress tracking, and a connected dashboard into one application. The project uses a Next.js frontend, Spring Boot backend, MySQL persistence, and JWT cookie-based authentication."
+      visualImage="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85"
+      visualAlt="Modern gym interior with strength-training equipment, used as an illustrative fitness project visual"
       repository="https://github.com/pratyushtirth/PeakFit"
       stack={["Next.js", "Java", "Spring Boot", "MySQL", "OpenRouter", "LLaMA 3.3 70B", "JWT", "REST APIs"]}
       architecture={[
